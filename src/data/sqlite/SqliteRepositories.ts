@@ -241,7 +241,6 @@ class SqliteMediaRepository implements MediaRepository {
 }
 
 const CENTRAL_PERSON_KEY = 'centralPersonId';
-const SAMPLE_SEEDED_KEY = 'sampleSeeded';
 
 class SqliteSettingsRepository implements SettingsRepository {
   constructor(private readonly db: SQLiteDatabase) {}
@@ -253,14 +252,6 @@ class SqliteSettingsRepository implements SettingsRepository {
 
   setCentralPersonId(id: PersonId): Promise<void> {
     return this.set(CENTRAL_PERSON_KEY, String(id));
-  }
-
-  async isSampleSeeded(): Promise<boolean> {
-    return (await this.get(SAMPLE_SEEDED_KEY)) !== null;
-  }
-
-  markSampleSeeded(): Promise<void> {
-    return this.set(SAMPLE_SEEDED_KEY, '1');
   }
 
   private async get(key: string): Promise<string | null> {

@@ -15,13 +15,13 @@ export interface ImportResult {
 
 export class UnsupportedFileError extends Error {}
 
-/** Imports a ".ftz" (Quick Family Tree) or ".ged" (GEDCOM) file, replacing the current tree. */
+/** Imports a ".ftz" / ".zip" (Quick Family Tree) or ".ged" (GEDCOM) file, replacing the current tree. */
 export async function importTreeFile(repos: Repositories, fileUri: string, fileName: string): Promise<ImportResult> {
   const bytes = await readPickedFile(fileUri);
   const lowerName = fileName.toLowerCase();
   if (lowerName.endsWith('.ged')) return importGedcom(repos, bytes);
   if (lowerName.endsWith('.ftz') || lowerName.endsWith('.zip')) return importFtz(repos, bytes);
-  throw new UnsupportedFileError('Obsługiwane pliki: .ftz (Quick Family Tree) i .ged (GEDCOM).');
+  throw new UnsupportedFileError('Obsługiwane pliki: .ftz lub .zip (Quick Family Tree) i .ged (GEDCOM).');
 }
 
 async function importGedcom(repos: Repositories, bytes: Uint8Array): Promise<ImportResult> {

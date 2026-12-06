@@ -7,19 +7,17 @@ import { BodyText, MonoLabel, SerifText } from '@/components/ui/Typography';
 import { AttachmentPicker } from '@/features/person-form/AttachmentPicker';
 import { PersonFields } from '@/features/person-form/PersonFields';
 import { usePersonForm } from '@/features/person-form/usePersonForm';
-import { useTreeTransfer } from '@/features/people/useTreeTransfer';
 import { createCentralPerson, type Attachment } from '@/services/familyService';
 import { useFamily } from '@/state/FamilyProvider';
 import { colors, fontSize, spacing } from '@/theme/theme';
 
-/** First run with an empty tree: the user starts by describing themself. */
-export function StartScreen() {
+/** The user starts a new tree by describing themself. */
+export function StartScreen({ onBack }: { onBack(): void }) {
   const family = useFamily();
   const form = usePersonForm();
   const [attachment, setAttachment] = useState<Attachment>();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string>();
-  const transfer = useTreeTransfer();
 
   const save = async () => {
     const person = form.submit();
@@ -49,22 +47,11 @@ export function StartScreen() {
           </BodyText>
           <PersonFields form={form} />
           <AttachmentPicker value={attachment} onChange={setAttachment} />
-          <View style={styles.import}>
-            <MonoLabel>Masz już drzewo?</MonoLabel>
-            <Button
-              title="Importuj plik .ftz lub .ged"
-              variant="text"
-              onPress={transfer.importFile}
-              loading={transfer.busy === 'import'}
-            />
-            {transfer.message && (
-              <BodyText color={transfer.isError ? colors.accent : colors.inkSecondary}>{transfer.message}</BodyText>
-            )}
-          </View>
         </ScrollView>
         <View style={styles.footer}>
           {error && <BodyText color={colors.accent}>{error}</BodyText>}
           <Button title="Dopisz do drzewa" onPress={save} loading={saving} />
+          <Button title="Wróć" variant="text" onPress={onBack} />
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -79,10 +66,6 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.lg,
     paddingBottom: spacing.xxxl,
-  },
-  import: {
-    gap: spacing.xs,
-    paddingTop: spacing.md,
   },
   footer: {
     padding: spacing.lg,

@@ -2,7 +2,6 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import type { Repositories } from '@/data/repositories';
-import { seedSampleFamilyOnce } from '@/data/seed';
 import { createSqliteRepositories } from '@/data/sqlite/SqliteRepositories';
 import { Kinship } from '@/domain/kinship';
 import type { FamilyGraph, PersonId } from '@/domain/models';
@@ -63,13 +62,8 @@ export function FamilyProvider({ children }: { children: ReactNode }) {
   }, [repos]);
 
   useEffect(() => {
-    seedSampleFamilyOnce(repos)
-      .then(() => reload())
-      .catch((error: unknown) => {
-        setErrorMessage(error instanceof Error ? error.message : String(error));
-        setStatus('error');
-      });
-  }, [repos, reload]);
+    Promise.resolve().then(() => reload());
+  }, [reload]);
 
   const focus = useCallback((id: PersonId) => {
     setFocusId(id);

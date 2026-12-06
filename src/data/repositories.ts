@@ -44,9 +44,6 @@ export interface MediaRepository {
 export interface SettingsRepository {
   getCentralPersonId(): Promise<PersonId | null>;
   setCentralPersonId(id: PersonId): Promise<void>;
-  /** True once the sample family has been created (it is created only once). */
-  isSampleSeeded(): Promise<boolean>;
-  markSampleSeeded(): Promise<void>;
 }
 
 export interface Repositories {

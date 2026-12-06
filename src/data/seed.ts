@@ -43,9 +43,8 @@ const MICHAL_EVENTS: readonly { type: EventType; date: string; place: string; de
   { type: 'school', date: '2016', place: 'V LO, Kraków', description: 'Matura' },
 ];
 
-/** Creates the sample family once, on the very first start of the app. */
-export async function seedSampleFamilyOnce(repos: Repositories): Promise<void> {
-  if (await repos.settings.isSampleSeeded()) return;
+/** Creates the sample family; the user asks for it on the welcome screen. */
+export async function seedSampleFamily(repos: Repositories): Promise<void> {
   await repos.transaction(async () => {
     const ids = {} as Record<SeedKey, number>;
     for (const key of Object.keys(PEOPLE) as SeedKey[]) {
@@ -61,6 +60,5 @@ export async function seedSampleFamilyOnce(repos: Repositories): Promise<void> {
       await repos.events.create({ ...event, personId: ids.michal });
     }
     await repos.settings.setCentralPersonId(ids.michal);
-    await repos.settings.markSampleSeeded();
   });
 }

@@ -17,9 +17,14 @@ function datedName(extension: string): string {
 
 /**
  * Backup in the ".ftz" format: the tree plus portraits. It can be imported
- * back here or opened in the "Quick Family Tree" app.
+ * back here or opened in the "Quick Family Tree" app. The same archive can be
+ * saved as ".zip", which phones and messengers handle more readily.
  */
-export async function exportFtz(graph: FamilyGraph, centralId: PersonId | null): Promise<void> {
+export async function exportFtz(
+  graph: FamilyGraph,
+  centralId: PersonId | null,
+  extension: 'ftz' | 'zip' = 'ftz',
+): Promise<void> {
   const zip = new JSZip();
   const folder = zip.folder(ARCHIVE_FOLDER)!;
   folder.file('node.ftt', writeFtt(graph, centralId));
@@ -34,7 +39,7 @@ export async function exportFtz(graph: FamilyGraph, centralId: PersonId | null):
   }
 
   const bytes = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
-  await shareGeneratedFile(datedName('ftz'), bytes, 'application/zip');
+  await shareGeneratedFile(datedName(extension), bytes, 'application/zip');
 }
 
 /** GEDCOM 5.5.1, readable by MyHeritage, Ancestry, FamilySearch, Gramps… */

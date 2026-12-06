@@ -6,9 +6,9 @@ import { exportFtz, exportGedcom } from '@/services/exportService';
 import { importTreeFile } from '@/services/importService';
 import { useFamily } from '@/state/FamilyProvider';
 
-type Job = 'import' | 'ftz' | 'gedcom';
+type Job = 'import' | 'ftz' | 'zip' | 'gedcom';
 
-/** Import (.ftz, .ged) and export (.ftz, .ged) of the whole tree, with status messages. */
+/** Import (.ftz, .zip, .ged) and export (.ftz, .zip, .ged) of the whole tree, with status messages. */
 export function useTreeTransfer() {
   const family = useFamily();
   const [busy, setBusy] = useState<Job | null>(null);
@@ -47,11 +47,17 @@ export function useTreeTransfer() {
       return 'Kopia .ftz gotowa.';
     });
 
+  const exportAsZip = () =>
+    run('zip', async () => {
+      await exportFtz(family.graph, family.centralId, 'zip');
+      return 'Archiwum .zip gotowe.';
+    });
+
   const exportAsGedcom = () =>
     run('gedcom', async () => {
       await exportGedcom(family.repos, family.graph, family.centralId);
       return 'Plik GEDCOM gotowy.';
     });
 
-  return { importFile, exportAsFtz, exportAsGedcom, busy, message, isError };
+  return { importFile, exportAsFtz, exportAsZip, exportAsGedcom, busy, message, isError };
 }

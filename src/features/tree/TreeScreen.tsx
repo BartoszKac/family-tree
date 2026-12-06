@@ -26,7 +26,7 @@ import {
 } from '@/domain/familyTree';
 import type { PersonId } from '@/domain/models';
 import { describeRelationship } from '@/domain/relationshipFinder';
-import { StartScreen } from '@/features/onboarding/StartScreen';
+import { OnboardingScreen } from '@/features/onboarding/OnboardingScreen';
 import { useFamily } from '@/state/FamilyProvider';
 import { useRelationToMe } from '@/state/useRelationToMe';
 
@@ -102,7 +102,7 @@ export function TreeScreen() {
     );
   }
 
-  if (graph.people.size === 0) return <StartScreen />;
+  if (graph.people.size === 0) return <OnboardingScreen />;
 
   const central = centralId !== null ? graph.people.get(centralId) : undefined;
   const selected = selectedId !== null ? graph.people.get(selectedId) : undefined;

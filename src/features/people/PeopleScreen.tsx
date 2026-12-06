@@ -90,15 +90,16 @@ function TreeMaintenance() {
     <View style={styles.maintenance}>
       <MonoLabel>Kopia i wymiana danych</MonoLabel>
       <BodyText color={colors.inkSecondary}>
-        GEDCOM otworzysz w MyHeritage, Ancestry, FamilySearch czy Gramps. Plik .ftz to kopia ze zdjęciami.
+        GEDCOM otworzysz w MyHeritage, Ancestry, FamilySearch czy Gramps. Plik .ftz (lub ten sam .zip) to kopia ze zdjęciami; wczytasz go z powrotem tutaj albo w Quick Family Tree.
       </BodyText>
       <View style={styles.actions}>
         <Button title="Eksportuj .ftz" variant="secondary" onPress={transfer.exportAsFtz} loading={transfer.busy === 'ftz'} />
+        <Button title="Eksportuj .zip" variant="secondary" onPress={transfer.exportAsZip} loading={transfer.busy === 'zip'} />
         <Button title="Eksportuj GEDCOM" variant="secondary" onPress={transfer.exportAsGedcom} loading={transfer.busy === 'gedcom'} />
       </View>
       {confirm === null ? (
         <View style={styles.actions}>
-          <Button title="Importuj .ftz / .ged" variant="text" onPress={() => setConfirm('import')} loading={transfer.busy === 'import'} />
+          <Button title="Importuj .ftz / .zip / .ged" variant="text" onPress={() => setConfirm('import')} loading={transfer.busy === 'import'} />
           <Button title="Zacznij od nowa" variant="text" onPress={() => setConfirm('reset')} />
         </View>
       ) : (
