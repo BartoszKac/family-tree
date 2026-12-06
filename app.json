@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Korzenie",
+    "slug": "korzenie",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F4F1EA",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.anonymous.korzenie"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      "expo-splash-screen",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Aplikacja potrzebuje dostępu do zdjęć, aby dołączać portrety i skany dokumentów.",
+          "cameraPermission": "Aplikacja potrzebuje aparatu, aby fotografować zdjęcia i dokumenty."
+        }
+      ],
+      "expo-sharing"
+    ],
+    "scheme": "korzenie",
+    "backgroundColor": "#F4F1EA",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
